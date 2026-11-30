@@ -13,6 +13,6 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install mypy==2.4.1
-      - run: mypy --config-file app/mypy.ini .
+      - run: mypy --config-file mypy.ini .
       
   
