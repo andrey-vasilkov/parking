@@ -1,6 +1,7 @@
+from flask import Flask
+
 from config_scripts import db, register_api
 from factories import add_fake_data
-from flask import Flask
 from routes import NAMESPACES, api
 
 
