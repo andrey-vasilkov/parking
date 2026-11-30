@@ -12,7 +12,8 @@ def get_clients_list() -> Sequence[Client]:
     result = db.session.scalars(q).all()
     return result
 
-def get_client_details(client_id:int) -> tuple[bool, Client|str, int]:
+
+def get_client_details(client_id: int) -> tuple[bool, Client | str, int]:
     q = select(Client).where(Client.id == client_id)
     client = db.session.scalars(q).one_or_none()
     if client is not None:
@@ -20,7 +21,8 @@ def get_client_details(client_id:int) -> tuple[bool, Client|str, int]:
     else:
         return False, f"no client with id {client_id}", 404
 
-def create_new_client(new_client:dict[str,Any]) -> tuple[bool,Client|str, int]:
+
+def create_new_client(new_client: dict[str, Any]) -> tuple[bool, Client | str, int]:
     try:
         client = Client(**new_client)
         db.session.add(client)
@@ -33,12 +35,14 @@ def create_new_client(new_client:dict[str,Any]) -> tuple[bool,Client|str, int]:
         db.session.rollback()
         return False, str(err), 400
 
+
 def get_parkings_list() -> Sequence[Parking]:
     q = select(Parking)
     return db.session.scalars(q).all()
 
-def create_new_parking(data:dict[str,Any]) -> tuple[bool, Parking|str, int]:
-    count_available = data.get('count_available')
+
+def create_new_parking(data: dict[str, Any]) -> tuple[bool, Parking | str, int]:
+    count_available = data.get("count_available")
     if count_available is None:
         data["count_available"] = data["count_places"]
     if count_available > data["count_places"]:
@@ -48,10 +52,12 @@ def create_new_parking(data:dict[str,Any]) -> tuple[bool, Parking|str, int]:
     db.session.commit()
     return True, new_parking, 201
 
-def get_parking_detail(parking_id:int) -> Parking|None:
+
+def get_parking_detail(parking_id: int) -> Parking | None:
     q = select(Parking).where(Parking.id == parking_id)
     result = db.session.scalars(q).one_or_none()
     return result
+
 
 def get_parking_client_list():
     q = select(ClientParking)
@@ -59,7 +65,9 @@ def get_parking_client_list():
     return result
 
 
-def create_new_parking_client(data:dict[str,Any]) ->tuple[bool, ClientParking|str, int]:
+def create_new_parking_client(
+    data: dict[str, Any],
+) -> tuple[bool, ClientParking | str, int]:
     client_id = data.get("client_id")
     client = db.session.get(Client, client_id)
     if client is None:
@@ -76,7 +84,7 @@ def create_new_parking_client(data:dict[str,Any]) ->tuple[bool, ClientParking|st
         return False, f"No available places on parking with id {parking_id}", 409
     new_client_parking = ClientParking(**data)
     db.session.add(new_client_parking)
-    result.count_available  = available_places - 1
+    result.count_available = available_places - 1
     try:
         db.session.commit()
         return True, new_client_parking, 201
@@ -84,21 +92,34 @@ def create_new_parking_client(data:dict[str,Any]) ->tuple[bool, ClientParking|st
         db.session.rollback()
         error = str(err.orig)
         if "UNIQUE constraint failed" in error:
-            error = f"Client with id {client_id} is still on parking with id {parking_id}"
+            error = (
+                f"Client with id {client_id} is still on parking with id {parking_id}"
+            )
         return False, error, 409
 
-def check_out_parking(data:dict[str,Any]) ->tuple[bool, ClientParking|str, int]:
+
+def check_out_parking(data: dict[str, Any]) -> tuple[bool, ClientParking | str, int]:
     client_id = data.get("client_id")
     parking_id = data.get("parking_id")
-    q = (select(ClientParking).
-         where(ClientParking.parking_id == parking_id).
-         where(ClientParking.client_id == client_id).
-         where(ClientParking.time_out.is_(None)))
+    q = (
+        select(ClientParking)
+        .where(ClientParking.parking_id == parking_id)
+        .where(ClientParking.client_id == client_id)
+        .where(ClientParking.time_out.is_(None))
+    )
     result = db.session.scalars(q).one_or_none()
     if result is None:
-        return False, f"Client with id {client_id} is not on parking with id {parking_id}", 404
+        return (
+            False,
+            f"Client with id {client_id} is not on parking with id {parking_id}",
+            404,
+        )
     if result.client.credit_card is None:
-        return False, f"Client with id {client_id} doesn't fill out field credit card", 409
+        return (
+            False,
+            f"Client with id {client_id} doesn't fill out field credit card",
+            409,
+        )
     time_out = datetime.now(tz=UTC).replace(tzinfo=None)
     if time_out < result.time_in:
         return False, "Time out can't be less than time in", 409

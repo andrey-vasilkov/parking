@@ -15,10 +15,8 @@ from tests.data_for_test import (
 def test_factory_create_new_client(db, client):
     old_ids = db.session.scalars(select(models.Client.id)).all()
     assert old_ids
-    test_client = factory.build(dict,
-                               FACTORY_CLASS = f.ClientFactory)
-    response = client.post(create_path("clients"),
-                          json = test_client)
+    test_client = factory.build(dict, FACTORY_CLASS=f.ClientFactory)
+    response = client.post(create_path("clients"), json=test_client)
     assert response.status_code == 201
     new_client = response.get_json(silent=True)
     assert new_client is not None
@@ -34,27 +32,23 @@ def test_factory_create_new_client(db, client):
     for key in test_client:
         assert test_client[key] == new_client_in_db_dict[key]
 
+
 @pytest.mark.parametrize("bad_param , err_msg", params_for_client_factory)
 @pytest.mark.factories
 def test_factory_create_client_with_bad_params(client, bad_param, err_msg):
-    test_client = factory.build(dict,
-                                FACTORY_CLASS = f.ClientFactory,
-                                **bad_param)
-    response = client.post(create_path("clients"),
-                           json = test_client)
+    test_client = factory.build(dict, FACTORY_CLASS=f.ClientFactory, **bad_param)
+    response = client.post(create_path("clients"), json=test_client)
     assert response.status_code == 400
     assert err_msg in response.text
 
 
 @pytest.mark.factories
 def test_factory_create_client_without_optional_fields(client, db):
-    test_client = factory.build(dict,
-                                FACTORY_CLASS=f.ClientFactory)
+    test_client = factory.build(dict, FACTORY_CLASS=f.ClientFactory)
     optional_fields = ["credit_card", "car_number"]
     for field in optional_fields:
         test_client.pop(field, None)
-    response = client.post(create_path("clients"),
-                           json = test_client)
+    response = client.post(create_path("clients"), json=test_client)
     assert response.status_code == 201
     created_client = response.get_json(silent=True)
     assert created_client is not None
@@ -64,17 +58,19 @@ def test_factory_create_client_without_optional_fields(client, db):
     assert created_client_in_db is not None
     created_client_in_db_dict = created_client_in_db.to_json()
     for field in optional_fields:
-        assert created_client[field] == client_defaults[field] == created_client_in_db_dict[field]
+        assert (
+            created_client[field]
+            == client_defaults[field]
+            == created_client_in_db_dict[field]
+        )
 
 
 @pytest.mark.factories
 def test_factory_create_client_with_extra_field(client, db):
-    test_client = factory.build(dict,
-                                FACTORY_CLASS=f.ClientFactory)
+    test_client = factory.build(dict, FACTORY_CLASS=f.ClientFactory)
     extra_field = "extra_field"
     test_client[extra_field] = "jnbuhvtyfk"
-    response = client.post(create_path("clients"),
-                           json = test_client)
+    response = client.post(create_path("clients"), json=test_client)
     assert response.status_code == 201
     created_client = response.get_json(silent=True)
     assert created_client is not None
@@ -89,13 +85,11 @@ def test_factory_create_client_with_extra_field(client, db):
 
 
 @pytest.mark.factories
-def test_create_new_parking(client,db):
+def test_create_new_parking(client, db):
     old_ids = db.session.scalars(select(models.Parking.id)).all()
     assert old_ids
-    test_parking = factory.build(dict,
-                                FACTORY_CLASS=f.ParkingFactory)
-    response = client.post(create_path("parkings"),
-                           json = test_parking)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 201
     created_parking_from_response = response.get_json(silent=True)
     assert created_parking_from_response is not None
@@ -110,30 +104,26 @@ def test_create_new_parking(client,db):
     for k in created_parking_from_response:
         assert created_parking_from_response[k] == created_parking_from_db_dict[k]
 
-@pytest.mark.parametrize("field", [ "address", "count_places"])
+
+@pytest.mark.parametrize("field", ["address", "count_places"])
 @pytest.mark.factories
 def test_factory_create_parking_without_needed_field(client, field):
     missing_field = field
-    test_parking = factory.build(dict,
-                                FACTORY_CLASS=f.ParkingFactory)
-    test_parking.pop(missing_field,None)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory)
+    test_parking.pop(missing_field, None)
     assert missing_field not in test_parking
-    response = client.post(create_path("parkings"),
-                           json=test_parking)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 400
     assert "missing" in response.text and missing_field in response.text
-
 
 
 @pytest.mark.factories
 def test_factory_without_default_param(client, db):
     default = True
     checking_field = "opened"
-    test_parking = factory.build(dict,
-                                 FACTORY_CLASS=f.ParkingFactory)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory)
     test_parking.pop(checking_field, None)
-    response = client.post(create_path("parkings"),
-                           json=test_parking)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 201
     created_parking_from_response = response.get_json(silent=True)
     assert created_parking_from_response is not None
@@ -143,17 +133,19 @@ def test_factory_without_default_param(client, db):
     assert parking_status is not None and parking_status == default
     created_parking_in_db = db.session.get(models.Parking, parking_id)
     assert created_parking_in_db is not None
-    assert created_parking_in_db.opened is not None and created_parking_in_db.opened == default
+    assert (
+        created_parking_in_db.opened is not None
+        and created_parking_in_db.opened == default
+    )
+
 
 @pytest.mark.factories
-def test_factory_default_param(client,db):
+def test_factory_default_param(client, db):
     checking_field = "count_available"
     default = "count_places"
-    test_parking = factory.build(dict,
-                                 FACTORY_CLASS=f.ParkingFactory)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory)
     test_parking.pop(checking_field, None)
-    response = client.post(create_path("parkings"),
-                           json = test_parking)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 201
     created_parking_from_response = response.get_json(silent=True)
     assert created_parking_from_response is not None
@@ -171,23 +163,18 @@ def test_factory_default_param(client,db):
 @pytest.mark.factories
 def test_factory_wrong_param(client, bad_param, field):
     checking_field = field
-    test_parking = factory.build(dict,
-                                 FACTORY_CLASS=f.ParkingFactory,
-                                 **bad_param)
-    response = client.post(create_path("parkings"),
-                           json = test_parking)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory, **bad_param)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 400
     assert checking_field in response.text
 
 
 @pytest.mark.factories
 def test_factory_create_parking_with_extra_field(client, db):
-    test_parking = factory.build(dict,
-                                 FACTORY_CLASS=f.ParkingFactory)
+    test_parking = factory.build(dict, FACTORY_CLASS=f.ParkingFactory)
     extra_field = "extra_field"
     test_parking[extra_field] = "jnbuhvtyfk"
-    response = client.post(create_path("parkings"),
-                           json = test_parking)
+    response = client.post(create_path("parkings"), json=test_parking)
     assert response.status_code == 201
     created_parking = response.get_json(silent=True)
     assert created_parking is not None
@@ -199,4 +186,3 @@ def test_factory_create_parking_with_extra_field(client, db):
     assert created_parking_in_db is not None
     created_parking_in_db_dict = created_parking_in_db.to_json()
     assert extra_field not in created_parking_in_db_dict
-
