@@ -1,9 +1,10 @@
-import factories as f
 import factory
-import models
 import pytest
+from sqlalchemy import select
+
+import factories as f
+import models
 from config_scripts import create_path
-from sqlalchemy import func, select
 from tests.data_for_test import (
     client_defaults,
     params_for_client_factory,

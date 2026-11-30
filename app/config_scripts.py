@@ -1,11 +1,12 @@
 from datetime import date, datetime
 from typing import Any
 
-from config_constants import BASE_URL
 from flask import abort
 from flask_restx import Api, Namespace
 from flask_sqlalchemy import SQLAlchemy
 from pydantic import BaseModel, ValidationError
+
+from config_constants import BASE_URL
 
 db = SQLAlchemy()
 

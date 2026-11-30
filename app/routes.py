@@ -1,7 +1,8 @@
-import schema
-from config_scripts import create_path, validate_data_from_request
 from flask import abort, request
 from flask_restx import Api, Namespace, Resource
+
+import schema
+from config_scripts import create_path, validate_data_from_request
 from ns_modelss import ns_register
 from scripts import (
     check_out_parking,

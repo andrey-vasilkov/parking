@@ -1,10 +1,11 @@
 from datetime import UTC, datetime
 from typing import Any
 
-from config_scripts import SomeMethods
 from sqlalchemy import VARCHAR, Boolean, CheckConstraint, ForeignKey, Index, text
 from sqlalchemy.ext.associationproxy import AssociationProxy, association_proxy
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
+
+from config_scripts import SomeMethods
 
 
 class Client(SomeMethods):

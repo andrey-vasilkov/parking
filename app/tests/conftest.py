@@ -1,4 +1,6 @@
 import pytest
+
+from app import app_register_and_create_tables
 from config_scripts import db as real_db
 from models import Client, ClientParking, Parking
 from tests.data_for_test import (
@@ -6,10 +8,7 @@ from tests.data_for_test import (
     test_client_parking,
     test_database_uri,
     test_parking,
-    test_time_out,
 )
-
-from app import app_register_and_create_tables
 
 
 @pytest.fixture()

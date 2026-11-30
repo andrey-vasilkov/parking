@@ -80,7 +80,7 @@ class ParkingIn(ParkingBase):
             self.count_available = self.count_places
             return self
         if self.count_available > self.count_places:
-            raise ValueError(f"Count available can't be more than total places")
+            raise ValueError("Count available can't be more than total places")
         return self
 
 
