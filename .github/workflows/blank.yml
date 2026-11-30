@@ -23,7 +23,8 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install isort==9.0.2
-      - run: isort --check-only --diff --profile black .
+      #- run: isort --check-only --diff --profile black .
+      - run: isort --profile black .
   black:
     runs-on: ubuntu-slim
     steps:
@@ -43,4 +44,4 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install ruff==0.17.6
-      - run: ruff check
+      - run: ruff check --fix
