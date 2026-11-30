@@ -6,9 +6,6 @@ on:
 jobs:
   mypy:
     runs-on: ubuntu-slim
-    defaults:
-      run:
-        working-directory: app
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
@@ -16,6 +13,6 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - run: pip install mypy==2.4.1
-      - run: mypy --config-file mypy.ini .
+      - run: mypy --config-file app/mypy.ini .
       
   
