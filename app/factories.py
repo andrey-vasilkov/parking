@@ -1,10 +1,11 @@
-import factory
-from faker import Faker
 import random
-from datetime import datetime, UTC, timedelta
-from models import Client, Parking, ClientParking
+from datetime import UTC, datetime, timedelta
+
+import factory
 from config_scripts import db
-from sqlalchemy import select,func
+from faker import Faker
+from models import Client, ClientParking, Parking
+from sqlalchemy import func, select
 
 fake = Faker(locale="ru-RU")
 

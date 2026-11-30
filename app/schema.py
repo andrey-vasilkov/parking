@@ -1,5 +1,7 @@
-from pydantic import BaseModel, Field, ConfigDict, model_validator
 from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
 
 class ClientBase(BaseModel):
     name:str = Field(description="Client's name",

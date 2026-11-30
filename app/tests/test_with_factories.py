@@ -1,13 +1,14 @@
-import pytest
-import factory
-from sqlalchemy import select, func
-from config_scripts import create_path
 import factories as f
+import factory
 import models
-from tests.data_for_test import (params_for_client_factory,
-                                 client_defaults,
-                                 params_for_parking_factory)
-
+import pytest
+from config_scripts import create_path
+from sqlalchemy import func, select
+from tests.data_for_test import (
+    client_defaults,
+    params_for_client_factory,
+    params_for_parking_factory,
+)
 
 
 @pytest.mark.factories

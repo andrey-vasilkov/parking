@@ -1,9 +1,10 @@
-from flask_sqlalchemy import SQLAlchemy
-from flask_restx import Api, Namespace
-from flask import abort
+from datetime import date, datetime
 from typing import Any
-from datetime import datetime, date
+
 from config_constants import BASE_URL
+from flask import abort
+from flask_restx import Api, Namespace
+from flask_sqlalchemy import SQLAlchemy
 from pydantic import BaseModel, ValidationError
 
 db = SQLAlchemy()

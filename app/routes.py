@@ -1,18 +1,19 @@
-from flask_restx import Namespace, Api, Resource
-from flask import abort, request
-from config_scripts import create_path, validate_data_from_request
-from scripts import (get_clients_list,
-                     get_client_details,
-                     create_new_client,
-                     get_parkings_list,
-                     create_new_parking,
-                     get_parking_detail,
-                     get_parking_client_list,
-                     create_new_parking_client,
-                     check_out_parking)
-from ns_modelss import ns_register
 import schema
-
+from config_scripts import create_path, validate_data_from_request
+from flask import abort, request
+from flask_restx import Api, Namespace, Resource
+from ns_modelss import ns_register
+from scripts import (
+    check_out_parking,
+    create_new_client,
+    create_new_parking,
+    create_new_parking_client,
+    get_client_details,
+    get_clients_list,
+    get_parking_client_list,
+    get_parking_detail,
+    get_parkings_list,
+)
 
 api = Api()
 
