@@ -385,9 +385,7 @@ def test_client_parking_list(client, db):
         for cp in cp_from_request
     ]
     assert sorted(cp_from_db_tuple) == sorted(cp_from_request_tuple)
-    assert {len(p) for p in cp_from_request} == {
-        len(p) for p in cp_from_request_tuple
-    }
+    assert {len(p) for p in cp_from_request} == {len(p) for p in cp_from_request_tuple}
 
 
 @pytest.mark.route_client_parking
