@@ -4,6 +4,7 @@ import models
 import pytest
 from config_scripts import create_path
 from sqlalchemy import func, select
+
 from tests.data_for_test import (
     client_defaults,
     routes,
@@ -177,9 +178,9 @@ def test_parking_list(client, db):
         (p["id"], p["address"], p["opened"]) for p in parkings_from_request
     ]
     assert sorted(parkings_from_db_tuple) == sorted(parkings_from_request_tuple)
-    assert set(len(p) for p in parkings_from_request) == set(
+    assert {len(p) for p in parkings_from_request} == {
         len(p) for p in parkings_from_request_tuple
-    )
+    }
 
 
 @pytest.mark.route_parkings
@@ -384,9 +385,7 @@ def test_client_parking_list(client, db):
         for cp in cp_from_request
     ]
     assert sorted(cp_from_db_tuple) == sorted(cp_from_request_tuple)
-    assert set(len(p) for p in cp_from_request) == set(
-        len(p) for p in cp_from_request_tuple
-    )
+    assert {len(p) for p in cp_from_request} == {len(p) for p in cp_from_request_tuple}
 
 
 @pytest.mark.route_client_parking

@@ -1,5 +1,6 @@
+from collections.abc import Sequence
 from datetime import UTC, datetime
-from typing import Any, Sequence
+from typing import Any
 
 from config_scripts import db
 from models import Client, ClientParking, Parking

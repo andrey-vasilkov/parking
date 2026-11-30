@@ -3,7 +3,8 @@ import factory
 import models
 import pytest
 from config_scripts import create_path
-from sqlalchemy import func, select
+from sqlalchemy import select
+
 from tests.data_for_test import (
     client_defaults,
     params_for_client_factory,
