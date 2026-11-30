@@ -1,9 +1,11 @@
+from datetime import UTC, datetime
+from typing import Any, Sequence
+
+from config_scripts import db
+from models import Client, ClientParking, Parking
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from typing import Any, Sequence
-from models import Client, Parking, ClientParking
-from config_scripts import db
-from datetime import datetime, UTC
+
 
 def get_clients_list() -> Sequence[Client]:
     q = select(Client)

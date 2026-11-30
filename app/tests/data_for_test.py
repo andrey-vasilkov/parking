@@ -1,4 +1,5 @@
-from datetime import datetime, UTC, timedelta
+from datetime import UTC, datetime, timedelta
+
 from config_scripts import create_path
 
 routes = [create_path("clients"),
