@@ -35,7 +35,7 @@ jobs:
       - run: pip install ruff==0.17.6
       - run: ruff check
   pytest:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: app
