@@ -15,7 +15,7 @@ jobs:
       - run: pip install -r app/requirements.txt
       - run: mypy --config-file app/mypy.ini .
   black:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
@@ -25,7 +25,7 @@ jobs:
       - run: pip install black==26.10.1
       - run: black --check --diff .
   ruff:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
