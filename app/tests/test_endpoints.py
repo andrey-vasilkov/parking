@@ -1,10 +1,10 @@
 from datetime import UTC, datetime, timedelta
 
+import models
 import pytest
+from config_scripts import create_path
 from sqlalchemy import func, select
 
-import models
-from config_scripts import create_path
 from tests.data_for_test import (
     client_defaults,
     routes,
