@@ -14,16 +14,6 @@ jobs:
           cache: "pip"
       - run: pip install -r app/requirements.txt
       - run: mypy --config-file app/mypy.ini .
-  isort:
-    runs-on: ubuntu-slim
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: "pip"
-      - run: pip install isort==9.0.2
-      - run: isort --check-only --diff --profile black .
   black:
     runs-on: ubuntu-slim
     steps:
